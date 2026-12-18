@@ -54,7 +54,7 @@ def handle_group_messages(update: Update, context: CallbackContext) -> None:
         return
 
     dbuser = DBUser.objects.get(id=sender.id)
-    filters = MessageFilter.objects.all()
+    filters = MessageFilter.query_filters()
     for fil in filters:
         fil.apply(message, context, dbuser, dbgroup)
 

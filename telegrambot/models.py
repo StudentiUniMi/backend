@@ -1,8 +1,9 @@
 import logging as logg
 from datetime import datetime
-from typing import List, TYPE_CHECKING
+from typing import List, TYPE_CHECKING, Self
 
 import telegram
+from django.db.models import QuerySet
 from django.utils.translation import gettext_lazy as _, ngettext_lazy
 from telegram import ChatMember, Message, ChatPermissions
 from telegram.ext import CallbackContext
@@ -400,6 +401,9 @@ class TelegramLog(models.Model):
     iso_timestamp.short_description = "Timestamp"
 
 
+MESSAGE_FILTER_CACHE = None
+
+
 class MessageFilter(models.Model):
     """Messages sent by users are matched against these filters.
     If there's a match trigger the corresponding actions
@@ -430,6 +434,16 @@ class MessageFilter(models.Model):
         if self.match_type == self.MatchTypes.choices[2][0]:
             return message.endswith(self.text)
         return False
+
+    def query_filters() -> QuerySet[Self]:
+        global MESSAGE_FILTER_CACHE
+        if MESSAGE_FILTER_CACHE is None:
+            MESSAGE_FILTER_CACHE = MessageFilter.objects.all()
+        return MESSAGE_FILTER_CACHE
+
+    def reset_query_cache():
+        global MESSAGE_FILTER_CACHE
+        MESSAGE_FILTER_CACHE = None
 
     def apply(self, message: Message, context: CallbackContext, dbuser: User, dbgroup: Group):
         if not self._is_applicable(message.text):
