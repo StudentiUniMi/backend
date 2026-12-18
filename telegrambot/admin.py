@@ -264,3 +264,7 @@ class BlacklistedUserAdmin(admin.ModelAdmin):
 class MessageFilterAdmin(admin.ModelAdmin):
     list_display = ("text", "match_type", "notify", "delete", "mute", "ban", "superban")
     search_fields = ["text", ]
+
+    def save_model(self, request, obj: MessageFilter, form, change):
+        super(MessageFilterAdmin, self).save_model(request, obj, form, change)
+        obj.reset_query_cache()
