@@ -1,3 +1,5 @@
+-- Remove Django specific tables
+
 drop table public.auth_group_permissions;
 drop table public.auth_user_groups;
 drop table public.auth_group;
