@@ -1,0 +1,4 @@
+drop table public.telegrambot_userprivilege_authorized_degrees;
+drop table public.telegrambot_userprivilege_authorized_departments;
+drop table public.telegrambot_userprivilege_authorized_groups;
+drop table public.telegrambot_userprivilege;
