@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> Before applying `migration_000002.sql` it's necessary to apply a data dump of
+> Before applying `migration_000001.sql` it's necessary to apply a data dump of
 > the DB with the old schema.
 
 > [!CAUTION]
